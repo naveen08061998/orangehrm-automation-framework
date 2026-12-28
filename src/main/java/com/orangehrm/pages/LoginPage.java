@@ -48,7 +48,7 @@ public class LoginPage {
 	}
 	
 	public List<WebElement> getRequiredMessages() {
-		return driver.findElements(requiredMessages);
+		return utils.waitForElementsCount(requiredMessages, 2);
 		
 	}
 	}

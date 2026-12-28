@@ -1,6 +1,7 @@
 package com.orangehrm.utilities;
 
 import java.time.Duration;
+import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -25,5 +26,9 @@ public class WaitUtils {
 	
 	public WebElement waitForElementPresent(By locator) {
 		return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+	}
+	
+	public List<WebElement> waitForElementsCount(By locator, int count) {
+		return wait.until(ExpectedConditions.numberOfElementsToBe(locator, count));
 	}
 }

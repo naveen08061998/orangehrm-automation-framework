@@ -7,7 +7,7 @@ import java.util.Properties;
 public class ConfigReader {
 	
 	
-// GitHub polling verification
+// GitHub polling verification - second push
 	private static final Properties properties = new Properties();
 	static {
 		try {

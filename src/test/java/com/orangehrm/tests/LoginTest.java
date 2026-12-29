@@ -21,13 +21,6 @@ import com.orangehrm.tests.listeners.TestListener;
 
 public class LoginTest extends BaseTest {
 	
-	@Test(groups = {"regression"})
-	public void verifyScreenshotCapture() {
-		Assert.fail("Intentional failure to verify screenshot capture");
-	}
-	
-	
-	
 	@Test(priority = 1,groups = {"smoke", "regression"},retryAnalyzer = RetryAnalyzer.class)
 	public void verifyValidLogin() {
 		

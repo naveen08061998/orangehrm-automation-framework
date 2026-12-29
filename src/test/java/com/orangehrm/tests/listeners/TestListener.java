@@ -12,11 +12,13 @@ import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import com.orangehrm.driver.DriverFactory;
 import org.testng.ITestResult;
+import org.testng.ISuite;
+import org.testng.ISuiteListener;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.orangehrm.reports.ExtentReportManager;
 
-public class TestListener implements ITestListener {
+public class TestListener implements ITestListener, ISuiteListener {
 	private ExtentReports extent = ExtentReportManager.getInstance();
 	private static ThreadLocal<ExtentTest> test = new ThreadLocal<>();
 	
@@ -65,8 +67,8 @@ public class TestListener implements ITestListener {
 	}
 	
 	@Override
-	public void onFinish(ITestContext context) {
+	public void onFinish(ISuite suite) {
 		extent.flush();
-		System.out.println("Extent report generated successfully");
+		System.out.println("Extent report flushed after suite completion");
 	}
 }

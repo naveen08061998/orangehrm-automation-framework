@@ -28,7 +28,7 @@ public class ConfigReader {
 	}
 	
 	public static String getBrowser() {
-		return properties.getProperty("browser");
+		return System.getProperty("browser", properties.getProperty("browser"));
 	}
 	public static int getExplicitWait() {
 		return Integer.parseInt(properties.getProperty("explicitWait"));

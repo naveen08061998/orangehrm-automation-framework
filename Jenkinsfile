@@ -28,4 +28,23 @@ pipeline {
         
 
     }
+    
+    post {
+    always {
+        echo 'Pipeline execution completed'
+        publishHTML(target: [
+    reportDir: 'reports',
+    reportFiles: 'OrangeHRM-ExtentReport.html',
+    reportName: 'OrangeHRM Extent Report',
+    keepAll: true,
+    alwaysLinkToLastBuild: true,
+    allowMissing: true
+])
+
+archiveArtifacts(
+    artifacts: 'screenshots/**/*.png',
+    allowEmptyArchive: true
+)
+    }
+}
 }

@@ -42,7 +42,7 @@ public class TestListener implements ITestListener {
 			File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
 			File folder = new File("screenshots");
 			if(!folder.exists()) {
-				folder.mkdir();
+				folder.mkdirs();
 			}
 			String timestamp = new  SimpleDateFormat("yyyyMMdd_HHmmss_SSS").format(new Date());
 			File destination = new File(folder, result.getName() + "_" + timestamp + ".png");
